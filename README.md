@@ -18,12 +18,12 @@ SPT 5.0.0 客户端 mod：鼠标悬停看物品跳蚤价格、物品格子按每
 
 | 每格价 | 颜色 | Hex |
 |---:|---|---|
-| 低于 1 万 | 灰 | `#9D9D9D` |
-| 1 万 – 5 万 | 绿 | `#1EFF00` |
-| 5 万 – 10 万 | 蓝 | `#0070DD` |
-| 10 万 – 20 万 | 紫 | `#A335EE` |
-| 20 万 – 50 万 | 金 | `#FFD700` |
-| 50 万及以上 | 红 | `#FF3333` |
+| 低于 5,000 | 灰 | `#9D9D9D` |
+| 5,000 – 20,000 | 绿 | `#1EFF00` |
+| 20,000 – 50,000 | 蓝 | `#0070DD` |
+| 50,000 – 100,000 | 紫 | `#A335EE` |
+| 100,000 – 250,000 | 金 | `#FFD700` |
+| 250,000 及以上 | 红 | `#FF3333` |
 
 格子背景使用约 0.42 的透明度，鼠标悬停时略微提亮。  
 颜色门槛和配色在 `BepInEx/plugins/QuickSell/config.json` 的 `PriceTierThresholds` 和 `TierColors` 里改，改完重启游戏。
@@ -55,7 +55,7 @@ SPT_Runtime/user/mods/QuickSell/BlackHawk.QuickSell.Server.dll
 
 - 用客户端 48982 的 BepInEx / interop 重新编译客户端与服务端（上游写的是 47965），当前编译 0 错误。
 - 修复 IL2CPP 下 `JToken.ToObject<T>()` 读取颜色配置时抛 `MethodInfoStoreGeneric` 异常；`PriceTierThresholds` / `TierColors` 改用手工读 JSON 数组。
-- 阈值改为 1 / 5 / 10 / 20 / 50 万，颜色改为 灰 / 绿 / 蓝 / 紫 / 金 / 红。
+- 阈值改为 0.5 / 2 / 5 / 10 / 25 万，颜色改为 灰 / 绿 / 蓝 / 紫 / 金 / 红。
 - 新增 `TotalValueHud`：右上角显示装备、背包、胸挂、口袋、安全箱等全部随身物品的 QuickSell 聚合价；离开战局后显示「撤离总价值」25 秒。
 - 新增 `BackgroundTierPatch`：用 `Resources.FindObjectsOfTypeAll<ItemView>()` 找到物品格，调用原版 `UpdateColor()` 后给 `ColorPanel.color` 上色，每 1.5 秒刷新；不依赖会被内联的 `ItemView.UpdateColor` Harmony 补丁。
 - 关闭 QuickSell 的出售菜单、出售快捷键和商人价显示，避免误触或抢走 M 键。
@@ -65,7 +65,7 @@ SPT_Runtime/user/mods/QuickSell/BlackHawk.QuickSell.Server.dll
 
 - 服务端：QuickSell 4.3.0 加载成功，`/quicksell/getFleaPrices` 返回 5125 项。
 - 客户端：QuickSell 加载、5125 个价格缓存成功、HUD 注册成功；日志确认
-  `color config loaded; thresholds=10000,50000,100000,200000,500000`，没有 QuickSell 相关错误；客户端正常加载到主菜单。
+  `color config loaded; thresholds=5000,20000,50000,100000,250000`，没有 QuickSell 相关错误；客户端正常加载到主菜单。
 - **未做进战局的人工截图验证**。HUD、格子底色和悬停价格都已在主菜单加载成功；如果进去后颜色太亮/太暗或 HUD 位置挡住界面，可以改 `config.json` 或开 Issue。
 
 ## 卸载
